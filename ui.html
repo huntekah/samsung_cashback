@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Cashback Promo Monitor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2em; background: #f7f7f7; }
+        h1 { color: #0a3a6a; }
+        .promo { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; margin-bottom: 1em; padding: 1em; }
+        .promo-title { font-weight: bold; font-size: 1.2em; }
+        .promo-link { color: #0a3a6a; text-decoration: none; }
+        .model { margin-left: 1em; }
+        .price { color: #008000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Samsung Cashback Promo Monitor</h1>
+    <div id="promos"></div>
+    <script>
+        async function fetchPromos() {
+            const res = await fetch('/promos');
+            const data = await res.json();
+            const container = document.getElementById('promos');
+            container.innerHTML = '';
+            data.forEach(promo => {
+                const div = document.createElement('div');
+                div.className = 'promo';
+                div.innerHTML = `<div class='promo-title'><a class='promo-link' href='${promo.url}' target='_blank'>${promo.title}</a></div>`;
+                if (promo.models && promo.models.length) {
+                    promo.models.forEach(model => {
+                        div.innerHTML += `<div class='model'>${model.name} - <span class='price'>${model.price} PLN</span> @ ${model.store}</div>`;
+                    });
+                }
+                container.appendChild(div);
+            });
+        }
+        fetchPromos();
+        setInterval(fetchPromos, 60000);
+    </script>
+</body>
+</html>

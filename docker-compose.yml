@@ -1,0 +1,10 @@
+version: '3.8'
+services:
+  samsung-cashback:
+    build: .
+    container_name: samsung-cashback
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    environment:
+      - TZ=Europe/Warsaw

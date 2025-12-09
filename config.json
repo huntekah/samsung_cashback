@@ -1,0 +1,34 @@
+{
+  "samsung_promo_url": "https://www.samsung.com/pl/offer/promocje-urzadzenia-mobilne/",
+  "monitoring_interval_seconds": 120,
+  "promo_keywords": ["cashback", "zwrot", "premia"],
+  "retailer_urls": {
+    "x-kom": "https://www.x-kom.pl/szukaj?q=",
+    "rtv_euro_agd": "https://www.euro.com.pl/search/search.bhtml?keyword=",
+    "mediamarkt": "https://mediamarkt.pl/search?query=",
+    "mediaexpert": "https://www.mediaexpert.pl/szukaj-",
+    "samsung_shop": "https://www.samsung.com/pl/search/?searchvalue="
+  },
+  "notifications":{
+    "email": {
+      "enabled": false,
+      "smtp_server": "smtp.gmail.com",
+      "smtp_port": 587,
+      "sender_email": "your_email@gmail.com",
+      "sender_password": "your_app_password",
+      "recipient_emails": ["recipient1@example.com"]
+    },
+    "telegram": {
+      "enabled": false,
+      "bot_token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "chat_id": "YOUR_TELEGRAM_CHAT_ID"
+    },
+    "console":{
+      "enabled":true
+    }
+  },
+  "database_file": "promo_history.json",
+  "headers": {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+  }
+}
